@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomodoro | Student Task Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="podoromo.css" rel="stylesheet">
+</head>
+<body>
+<nav class="side">
+  <b>งานของฉัน</b>
+  <a href="dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>หน้าหลัก</span></a>
+  <a href="tasks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5M5 3h14v18H5z"/></svg><span>งานของฉัน</span></a>
+  <a href="calendar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>ปฏิทิน</span></a>
+  <a href="summary.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg><span>สรุปผล</span></a>
+  <a href="podoromo.html" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9v4l3 2M9 2h6"/></svg><span>Pomodoro</span></a>
+</nav>
+<main>
+  <h1>Pomodoro</h1>
+  <p class="sub">โฟกัส 25 นาที แล้วพัก 5 นาที ครบ 4 รอบพักยาว 15 นาที</p>
+  <div class="grid">
+    <section class="card timer">
+      <div class="dial">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="55"/><circle id="arc" cx="60" cy="60" r="55" pathLength="100"/></svg>
+        <div class="read"><div id="time">25:00</div><div id="state" aria-live="polite">โฟกัส พร้อมเริ่ม</div></div>
+      </div>
+      <div class="row">
+        <button id="start">เริ่ม</button>
+        <button id="reset">รีเซ็ต</button>
+        <button id="skip">ข้าม</button>
+      </div>
+    </section>
+    <aside>
+      <div class="card">
+        <h3><label for="task">กำลังทำงานอะไร</label></h3>
+        <input id="task" placeholder="เช่น รายงานฐานข้อมูล">
+      </div>
+      <div class="card">
+        <h3>โฟกัสวันนี้</h3>
+        <div class="big" id="count">0</div>
+        <p class="mute">รอบ รวม <span id="mins">0</span> นาที</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="podoromo.js"></script>
+</body>
+</html>
