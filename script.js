@@ -299,8 +299,7 @@ function edit(id, day) {
     `<form><h3>${id ? "แก้ไขงาน" : "เพิ่มงานใหม่"}</h3>${inp("title", "1. งานอะไร", "text", 'required maxlength="150" placeholder="เช่น รายงานบทที่ 1"')}${inp("course", "2. วิชาอะไร", "text", 'required list="courses" placeholder="พิมพ์หรือเลือกวิชา"')}<datalist id="courses">${[...new Set(D.tasks.map((x) => x.course))].map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
  <b>3. ส่งเมื่อไร</b><div>${[
    ["วันนี้", 0],
-   ["พรุ่งนี้", 1],
-   ["อีก 3 วัน", 3],
+   ["พรุ่งนี้", 1], 
    ["อีก 1 สัปดาห์", 7],
  ]
    .map(([l, n]) => `<button type="button" class="s" onclick="quick(${n})">${l}</button>`)
