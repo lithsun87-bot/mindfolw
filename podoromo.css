@@ -1,0 +1,76 @@
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#1c1d22;--mute:#70727b;--line:#ececf1;--accent:#3451d1;--soft:#eef2fe;--onaccent:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+main{flex:1;max-width:1100px;margin:0 auto;padding:48px 40px}
+h1{font-size:36px}
+.sub{color:var(--mute);margin:4px 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 8px 30px rgba(20,20,50,.05)}
+.timer{text-align:center}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;padding:12px 22px;background:var(--line);cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dial{position:relative;width:min(340px,100%);margin:0 auto 28px}
+.dial svg{width:100%;display:block;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:5}
+.track{stroke:var(--line)}
+#arc{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100}
+.read{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+#time{font-size:76px;font-weight:700;font-variant-numeric:tabular-nums}
+#state{color:var(--mute)}
+#start{background:var(--accent);color:var(--onaccent);min-width:160px}
+aside{display:grid;gap:18px}
+h3{font-size:18px;margin-bottom:12px}
+input{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.big{font-size:48px;font-weight:700}
+.mute{color:var(--mute)}
+@media (max-width:900px){main{padding:24px 16px}.grid{grid-template-columns:1fr}}
+
+/* แถบเมนู */
+.side{width:230px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.side b{font-size:16px;margin:0 12px 18px}
+.side a{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:15px}
+.side a:hover{background:#f6f7fa}
+.side a.on{background:var(--soft);color:var(--accent);font-weight:700}
+.side svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{min-width:0}
+@media (max-width:900px){
+  body{display:block;padding-bottom:72px}
+  .side{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px;background:#fff;border-right:0;border-top:1px solid var(--line);z-index:10}
+  .side b{display:none}
+  .side a{flex:1;flex-direction:column;gap:4px;padding:6px 2px;font-size:11px}
+}
+
+/* ขนาดให้ตรงกับหน้าหลัก */
+:root{--bg:#f7f7f9}
+body{font-size:15px;line-height:1.5}
+main{max-width:none;margin:0;padding:32px}
+h1{font-size:28px;line-height:1.5}
+.sub{margin:0 0 16px}
+.grid{gap:16px}
+aside{gap:16px}
+.card{border:0;border-radius:22px;padding:20px}
+h3{font-size:15px;margin-bottom:10px}
+.big{font-size:40px;line-height:1.3}
+.dial{width:min(300px,100%);margin-bottom:20px}
+#time{font-size:60px}
+button{border-radius:12px;padding:9px 16px}
+#start{min-width:140px}
+input{padding:9px 12px}
+@media (max-width:900px){main{padding:20px 16px}}
+
+/* ซ่อนปุ่มมะเขือเทศและกล่องลอย */
+#pomo .toggle,
+#pomo > .card {
+  display: none !important;
+}
+/* ปุ่มมุมขวาบน และธีม (ธีมสว่างใช้สีเดิม) */
+.tools{position:fixed;right:16px;top:8px;z-index:20;display:flex;gap:6px}
+:root[data-theme="pink"]{--accent:#d6156c;--bg:#ffd9ea;--line:#f5b8d4;--soft:#ffe6f1}
+:root[data-theme="green"]{--accent:#00805a;--bg:#d3f5e2;--line:#a9e0c2;--soft:#e4f8ed}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2e3354;--card:#40466e;--ink:#fff;--mute:#d2d5f0;--line:#5b6190;--accent:#8ea6ff;--soft:#545b8a;--onaccent:#14163a}
+:root[data-theme="dark"] input{background:#545b8a}
+:root[data-theme="dark"] .side a:hover{background:#40466e}
+:root[data-theme="dark"] .side a.on{background:var(--accent);color:var(--onaccent)}
+@media (max-width:900px){:root[data-theme] .side{background:var(--card)}main{padding-top:56px}}
